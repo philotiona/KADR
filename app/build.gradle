@@ -130,6 +130,12 @@ android {
         if (orchestrateLab) execution 'ANDROIDX_TEST_ORCHESTRATOR'
     }
 
+    // Lint bundled with AGP 8.7.3 crashes on JDK 25 (IllegalArgumentException: 25.0.3).
+    // Android Studio runs Gradle on its JBR 25, so release lint is skipped there; CI (JDK 17) still runs it.
+    lint {
+        checkReleaseBuilds = Runtime.version().feature() < 25
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
