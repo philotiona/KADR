@@ -7,6 +7,10 @@
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-01
+### Security
+- Удалены разрешения рекламного идентификатора `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, которые автоматически добавлял Firebase Analytics; сбор рекламного ID и персонализация рекламы выключены. Приложение теперь соответствует политике конфиденциальности и форме Data Safety.
+
 ## [1.2.1] - 2026-11-24
 ### Fixed
 - Критично: сбой `ArithmeticException: divide by zero` в карточке «Ближайший сеанс» через 1–2 с после открытия «Афиши» (#3). Вместёмость зала теперь считается как `rows_count × cols_count`.
@@ -43,7 +47,8 @@
 ### Added
 - Первая внутренняя сборка: афиша, бронирование мест, электронные билеты с QR, касса, роли администратора и зрителя, локальная SQLite.
 
-[Unreleased]: https://github.com/philotiona/KADR/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/philotiona/KADR/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/philotiona/KADR/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/philotiona/KADR/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/philotiona/KADR/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/philotiona/KADR/compare/v1.0.0...v1.1.0

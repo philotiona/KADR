@@ -29,6 +29,8 @@
 | Сборка | Разрешения | Обоснование |
 |---|---|---|
 | release 1.0.0 | **нет** | Все данные локальные, файлы сохраняются через системный выбор файла (SAF) |
+| release 1.1.0–1.2.1 | INTERNET + из Firebase: ACCESS_NETWORK_STATE, WAKE_LOCK, install referrer, **AD_ID, ACCESS_ADSERVICES_*** | ⚠️ AD_ID добавлялся Firebase Analytics автоматически и не соответствовал политике |
+| release 1.2.2 | INTERNET, ACCESS_NETWORK_STATE, WAKE_LOCK, install referrer | ✅ AD_ID и ADSERVICES удалены `tools:node="remove"`, сбор рекламного ID выключен |
 | debug | INTERNET, READ/WRITE_EXTERNAL_STORAGE, POST_NOTIFICATIONS | Только отладка: лабораторный HTTP, LeakCanary. В release не попадают |
 
 Проверка: `aapt dump permissions` (см. отчёт).
